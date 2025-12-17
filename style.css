@@ -1,0 +1,159 @@
+/* Estilos generales */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  background: #f398b4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Contenedor de la carta */
+.card {
+  position: relative;
+  width: 950px;
+  height: 600px;
+  perspective: 100px; /* Para efecto 3D al abrir */
+}
+
+/* Portada cerrada */
+.portada {
+  position: absolute;
+  width: 105%;
+  height: 100%;
+  background: #ffffff;
+  border-radius: 60px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transform-origin: top;
+  transition: transform 1s;
+  z-index: 2;
+}
+
+/* Solapa (triángulo superior) */
+.solapa {
+  width: 0;
+  height: 0;
+  border-left: 50px solid transparent;
+  border-right: 50px solid transparent;
+  border-bottom: 30px solid #ffffff;
+  position: absolute;
+  top: -30px;
+}
+
+/* Frase breve en portada */
+.frase-portada {
+  font-family: 'Indie Flower', cursive;
+  font-size: 18px;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+/* Corazón en portada */
+.heart {
+  width: 90px;
+  height: 90px;
+  background-color: #ff5e8d;
+  position: relative;
+  transform: rotate(-45deg);
+  animation: pulse 1.5s infinite;
+}
+
+/* Picos del corazón */
+.heart::before,
+.heart::after {
+  content: "";
+  width: 90px;
+  height: 90px;
+  background-color: #ff5e8d;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.heart::before { top: -40px; left: 0; }
+.heart::after { left: 40px; top: 0; }
+
+/* Animación del corazón */
+@keyframes pulse {
+  0% { transform: scale(1) rotate(-45deg); }
+  50% { transform: scale(1.1) rotate(-45deg); }
+  100% { transform: scale(1) rotate(-45deg); }
+}
+
+/* Contenido de la carta (inicialmente oculto) */
+.contenido {
+  position: absolute;
+  width: 103%;
+  height: 103%;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 30px;
+  box-sizing: border-box;
+  opacity: 0;
+  transform: rotateX(-90deg);
+  transform-origin: top;
+  transition: transform 1s, opacity 1s;
+  z-index: 1;
+}
+
+/* Carta abierta */
+.card.abierta .portada {
+  transform: rotateX(-180deg);
+}
+
+.card.abierta .contenido {
+  opacity: 1;
+  transform: rotateX(0deg);
+}
+
+/* Contador */
+#tiempo {
+  font-size: 16px;
+  color: #020001;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+/* --- GIF ajustado a la derecha --- */
+.mi-gif {
+  position: absolute;   /* lo mantiene flotando sobre el contenido */
+  top: 100px;            /* distancia desde la parte superior de la carta */
+  right: 3px;          /* distancia desde el borde derecho */
+  width: 590px;         /* tamaño del GIF */
+  height: auto;         /* mantiene proporción */
+  z-index: 10;          /* lo pone enfrente del texto */
+  pointer-events: none; /* no bloquea clics o animaciones */
+  top: 20px;   /* controla la altura desde la parte superior */
+
+}
+
+
+
+
+.fila {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.texto {
+  flex: 1;
+}
+
+.imagen-lateral {
+  width: 180px;
+  flex-shrink: 0;
+}
+
+.osito {
+  width: 350px;
+  height: auto;
+  margin-left: -140px; /* 👈 mueve a la izquierda */
+
+}
